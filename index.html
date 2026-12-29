@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hisaab – Group Expense Splitter</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div><h1>Hisaab</h1><p>Split group expenses and settle up</p></div>
+      <div class="groups">
+        <select id="group-select" aria-label="Current group"></select>
+        <form id="group-form">
+          <input id="group-name" placeholder="New group name" aria-label="New group name" maxlength="40" required>
+          <button>Create group</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="welcome" class="card empty">
+      <h2>Start your first hisaab</h2>
+      <p>Create a group above, or explore with example data.</p>
+      <button id="sample-btn" type="button">Load sample data</button>
+    </section>
+
+    <div id="dashboard" hidden>
+      <div id="summary" class="summary"></div>
+      <div class="grid">
+        <div class="column">
+          <section class="card">
+            <h2>Members</h2>
+            <form id="member-form" class="row">
+              <input id="member-name" placeholder="Name" aria-label="Member name" maxlength="30" required>
+              <button>Add member</button>
+            </form>
+            <ul id="members" class="chips"></ul>
+          </section>
+
+          <section class="card">
+            <h2 id="form-title">Add expense</h2>
+            <form id="expense-form" novalidate>
+              <label>Description <input id="description" maxlength="80" placeholder="Dinner"></label>
+              <div class="row">
+                <label>Amount (₹) <input id="amount" inputmode="decimal" placeholder="0.00"></label>
+                <label>Paid by <select id="payer"></select></label>
+              </div>
+              <fieldset><legend>Split equally between</legend><div id="participants" class="checks"></div></fieldset>
+              <div class="actions">
+                <button id="save-btn">Add expense</button>
+                <button id="cancel-btn" type="button" class="secondary" hidden>Cancel edit</button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="card settle"><h2>Settle up</h2><ul id="settlements"></ul></section>
+          <section class="card"><h2>Balances</h2><div id="balances" class="scroll"></div></section>
+          <section class="card"><h2>Expense history</h2><ul id="history"></ul></section>
+        </div>
+      </div>
+      <button id="delete-group" type="button" class="link danger">Delete this group</button>
+    </div>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
