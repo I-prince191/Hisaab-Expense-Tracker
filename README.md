@@ -4,34 +4,6 @@ Track shared expenses and see who pays whom. Plain HTML, CSS and JavaScript; dat
 
 **Features:** multiple groups, member management, add/edit/delete expenses, equal splits, per-member balances, minimum-payment settlement.
 
-## Run locally
-
-Open `index.html` in a browser, or (recommended) serve the folder:
-
-```bash
-cd hisaab
-python -m http.server 8000   # then open http://localhost:8000
-```
-
-The web font needs internet access; without it a system font is used.
-
-## Publish on GitHub Pages
-
-1. Create a public repository on GitHub, for example `hisaab`.
-2. From inside the `hisaab` folder:
-
-```bash
-git init
-git add .
-git commit -m "Add Hisaab"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/hisaab.git
-git push -u origin main
-```
-
-3. In the repository, open **Settings → Pages**. Choose **Deploy from a branch**, then `main` and `/ (root)`, and save.
-4. After a minute or two the site is at `https://YOUR-USERNAME.github.io/hisaab/`.
-
 ## How it works
 
 - Money is stored as integer paise. If a split is uneven, the leftover paise go one each to the first selected participants.
